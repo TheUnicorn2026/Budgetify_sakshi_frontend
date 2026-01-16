@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budgetify – Smart Budgeting Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="container nav">
+    <h1 class="logo">Budgetify</h1>
+    <nav class="nav-right">
+      <a href="about.html">About Us</a>
+      <a href="https://www.ft.com/personal-finance" target="_blank">Personal Finance</a>
+      <a href="http://127.0.0.1:5500/index.html" class="btn">Login</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content container">
+    <div class="hero-text">
+      <h2>
+        Money clarity<br>
+        starts <span>today</span>
+      </h2>
+      <p>
+        Budgetify helps you understand, control, and grow your money —
+        without spreadsheets, stress, or guesswork.
+      </p>
+      <a href="http://127.0.0.1:5500/index.html" class="btn">Create Free Account</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="features container">
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h4>💳 All Accounts, One View</h4>
+      <p>Track spending, savings, and investments in one unified dashboard.</p>
+    </div>
+    <div class="feature-card">
+      <h4>🔒 Privacy First</h4>
+      <p>Your data stays yours. No ads. No selling. Ever.</p>
+    </div>
+    <div class="feature-card">
+      <h4>📈 Built for Growth</h4>
+      <p>Designed to help you save more and spend smarter every month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STORY SECTION -->
+<section class="story-section">
+  <div class="container story-content">
+    <h3>
+      Ever wonder where your money<br>
+      <span>actually goes?</span>
+    </h3>
+    <p>
+      You earn. You spend. But somehow, at the end of the month,
+      there's confusion instead of confidence.
+    </p>
+    <p>
+      Budgetify replaces guesswork with clarity —
+      so every rupee has a purpose and every decision feels intentional.
+    </p>
+  </div>
+</section>
+
+<!-- FEATURES DEEP DIVE -->
+<section class="features container">
+  <h3 class="section-title">Everything you need to stay in control</h3>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h4>Smart Expense Tracking</h4>
+      <p>
+        Automatically categorize expenses and instantly see where your
+        money actually goes.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h4>Flexible Budgets</h4>
+      <p>
+        Create monthly budgets that adapt to real life —
+        not rigid limits that fail mid-month.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h4>Net Worth Dashboard</h4>
+      <p>
+        Track assets, liabilities, and long-term growth in one clean view.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h4>Goal Planning</h4>
+      <p>
+        Save for emergencies, vacations, or big milestones
+        with clear progress tracking.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h4>Monthly Insights</h4>
+      <p>
+        Understand trends, habits, and opportunities to improve every month.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h4>Designed for Peace of Mind</h4>
+      <p>
+        Minimal design, powerful insights — no clutter, no confusion.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="container cta-content">
+    <h2>
+      Your money.<br>
+      Finally working for you.
+    </h2>
+    <p>
+      Join people who stopped guessing and started growing.
+    </p>
+    <a href="http://127.0.0.1:5500/index.html" class="btn">Start Free Today</a>
+  </div>
+</section>
+
+<!-- CONTACT US SECTION -->
+<section class="contact-us" id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 18px;">
+      Have questions? Reach out to us and we'll get back to you shortly.
+    </p>
+
+    <div class="contact-grid">
+      <form class="contact-form" id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <h4>Our Contact Info</h4>
+        <p>📧 support@budgetify.com</p>
+        <p>📞 +91 8888888888</p>
+        <p>📍 ITP Cypress, Hinjewadi, Pune, India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © All Rights Reserved 2026 @Budgetify | Smart Budgeting Tool | The Unicorn Team
+</footer>
+
+<script>
+  // contact.js - Contact Form Handler for Budgetify
+
+  /**
+   * CSRF helper function for Django
+   * Retrieves the CSRF token from cookies
+   */
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.startsWith(name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  /**
+   * Initialize contact form when DOM is ready
+   */
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('contactForm');
+
+    if (!form) {
+      console.error('Contact form not found');
+      return;
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      // Collect form data
+      const formData = {
+        name: form.name.value,
+        email: form.email.value,
+        message: form.message.value
+      };
+
+      // Basic validation
+      if (!formData.name || !formData.email || !formData.message) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      try {
+        // Send POST request to Django backend
+        const response = await fetch("http://127.0.0.1:8000/contact/", {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          alert('Message sent successfully!');
+          form.reset();
+        } else {
+          alert('Error: ' + (result.error || 'Something went wrong'));
+        }
+      } catch (err) {
+        console.error('Server error:', err);
+        alert('Server error: ' + err.message);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

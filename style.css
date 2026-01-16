@@ -366,6 +366,23 @@ body {
     color: #764ba2;
     text-decoration: underline;
 }
+.home-link {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 15px;
+    color: #718096;
+}
+
+.home-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.home-link a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
 
 /* Alert Messages */
 .alert {

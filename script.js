@@ -114,7 +114,7 @@ app.controller('AuthController', ['$scope', '$timeout', '$interval', function($s
                     
                     $timeout(function() {
                         showAlert('Login successful! Redirecting...', 'success');
-                        window.location.href = 'http://127.0.0.1:5500/new/dashboard/dashboard.html';
+                        window.location.href = 'http://127.0.0.1:5500/dashboard/dashboard.html';
                     }, 100);
                 } else {
                     showAlert(data.message || 'Login failed. Please try again.', 'error');
@@ -133,6 +133,9 @@ app.controller('AuthController', ['$scope', '$timeout', '$interval', function($s
     // ============================================
     // REGISTER FUNCTION
     // ============================================
+    // ============================================
+    // REGISTER FUNCTION
+    // ============================================
     $scope.register = function() {
         $scope.loading = true;
         
@@ -148,17 +151,37 @@ app.controller('AuthController', ['$scope', '$timeout', '$interval', function($s
             $scope.$apply(function() {
                 $scope.loading = false;
                 
-                if (data.token) {
-                    localStorage.setItem('reset_token', data.reset_token);
-                    localStorage.setItem('user', JSON.stringify(data));
+                // Debug: Console me check karo backend se kya aa raha hai
+                console.log('Registration response:', data);
+                
+                // Check different possible success indicators
+                if (data.access || data.token || data.id || data.email || data.customer_id) {
+                    // Save whatever tokens/data backend sends
+                    if (data.access) {
+                        localStorage.setItem('access', data.access);
+                        localStorage.setItem('refresh', data.refresh);
+                    }
+                    if (data.token) {
+                        localStorage.setItem('token', data.token);
+                    }
+                    if (data.reset_token) {
+                        localStorage.setItem('reset_token', data.reset_token);
+                    }
+                    
+                    // Save user data
+                    localStorage.setItem('customer', JSON.stringify(data));
                     
                     showAlert('Registration successful! Redirecting...', 'success');
                     
                     $timeout(function() {
-                        window.location.href = 'dashboard.html';
+                        window.location.href = 'http://127.0.0.1:5500/dashboard/dashboard.html';
                     }, 1500);
+                } else if (data.error) {
+                    showAlert(data.error, 'error');
+                } else if (data.message) {
+                    showAlert(data.message, 'error');
                 } else {
-                    showAlert(data.message || 'Registration failed. Please try again.', 'error');
+                    showAlert('Registration failed. Please try again.', 'error');
                 }
             });
         })
