@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FINEbank.IO - Dashboard</title>
+    <title>Budgetify Dashboard</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
     <link rel="stylesheet" href="dashboard.css">
@@ -12,12 +12,15 @@
     </style>
 </head>
 <body ng-controller="MainController" ng-app="bugetifyApp">
+    <div class="alert-box alert-{{alert.type}}" ng-show="alert.show">
+    {{alert.message}}
+</div>
 
     <!-- Main Content -->
         <div class="main-content">
             <div class="header">
                 <div class="greeting">
-                    <h1>Hello Tanzir</h1>
+                    <h1>Hello {{userName}}</h1>
                 </div>
                 <div class="header-actions">
                     <div class="nav-links">
@@ -25,7 +28,7 @@
                         <a href="#suggestions">Suggestions</a>
                         <a href="#about_us">About Us</a>    
                         <!-- Profile Link (With Icon and Name) -->
-                        <a href="#profile" class="profile-link">
+                        <a href="profile/profile.html" class="profile-link">
                             <i class="fas fa-user-circle"></i> Profile
                         </a> 
                         <!-- Logout Link -->
@@ -149,115 +152,143 @@
                 <!-- Middle Section -->
                 <div class="middle-section">
                     <!-- Recent Transactions -->
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Recent Transaction</span>
-                            <span class="view-all">View All <i class="fas fa-chevron-right"></i></span>
-                        </div>
-                        
-                        <div class="transaction-tabs">
-                            <div class="tab active">All</div>
-                            <div class="tab">Deposits</div>
-                            <div class="tab">Expenses</div>
-                        </div>
+                <div class="card">
+    <div class="card-header">
+        <span class="card-title">Recent Transaction</span>
+        <button class="add-transaction-btn" ng-click="toggleAddForm()" ng-disabled="loading">
+            <i class="fas" ng-class="showAddForm ? 'fa-times' : 'fa-plus'"></i>
+            <span ng-if="!showAddForm">Add Transaction</span>
+            <span ng-if="showAddForm">Cancel</span>
+        </button>
+    </div>
+    
+    <!-- Add Transaction Form -->
+    <div class="transaction-form" ng-show="showAddForm">
+        <h3 style="margin-bottom: 20px; color: #1a202c;">New Transaction</h3>
+        
+        <div class="form-group">
+            <label>Transaction Type *</label>
+            <select ng-model="newTransaction.transactionType" ng-disabled="loading">
+                <option value="credit">Credit (Money In / Deposit)</option>
+                <option value="debit">Debit (Money Out / Expense)</option>
+            </select>
+        </div>
 
-                       <table>
-                    <thead>
-                        <tr>
-                            <th>Transaction ID</th>
-                            <th>Description</th>
-                            <th>Type</th>
-                            <th>Amount</th>
-                            <th>Time</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr ng-repeat="transaction in transactions">
-                            <td>{{transaction.id}}</td>
-                            <td>{{transaction.description}}</td>
-                            <td>{{transaction.type}}</td>
-                            <td ng-class="transaction.type === 'Credit' ? 'amount-credit' : 'amount-debit'">
-                                {{transaction.type === 'Credit' ? '+' : '-'}}₹{{transaction.amount | number:2}}
-                            </td>
-                            <td>{{transaction.time}}</td>
-                        </tr>
-                    </tbody>
-                </table>
-                       
-                    <!-- Statistics -->
-                    <div class="card">
-                        <div class="chart-header">
-                            <span class="card-title">Statistics</span>
-                            <select class="dropdown">
-                                <option>Weekly Comparison</option>
-                                <option>Monthly Comparison</option>
-                                <option>Yearly Comparison</option>
-                            </select>
-                        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Amount (₹) *</label>
+                <input type="number" 
+                       ng-model="newTransaction.amount" 
+                       placeholder="0.00"
+                       step="0.01"
+                       min="0"
+                       ng-disabled="loading">
+            </div>
 
-                        <div class="chart">
-                            <div class="bar-group">
-                                <div class="bars">
-                                    <div class="bar this-week" style="height: 140px;"></div>
-                                    <div class="bar last-week" style="height: 120px;"></div>
-                                </div>
-                                <div class="chart-label">17 Sun</div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bars">
-                                    <div class="bar this-week" style="height: 100px;"></div>
-                                    <div class="bar last-week" style="height: 90px;"></div>
-                                </div>
-                                <div class="chart-label">18 Mon</div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bars">
-                                    <div class="bar this-week" style="height: 80px;"></div>
-                                    <div class="bar last-week" style="height: 70px;"></div>
-                                </div>
-                                <div class="chart-label">19 Tue</div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bars">
-                                    <div class="bar this-week" style="height: 130px;"></div>
-                                    <div class="bar last-week" style="height: 110px;"></div>
-                                </div>
-                                <div class="chart-label">20 Wed</div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bars">
-                                    <div class="bar this-week" style="height: 125px;"></div>
-                                    <div class="bar last-week" style="height: 105px;"></div>
-                                </div>
-                                <div class="chart-label">21 Thu</div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bars">
-                                    <div class="bar this-week" style="height: 145px;"></div>
-                                    <div class="bar last-week" style="height: 125px;"></div>
-                                </div>
-                                <div class="chart-label">22 Fri</div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bars">
-                                    <div class="bar this-week" style="height: 135px;"></div>
-                                    <div class="bar last-week" style="height: 115px;"></div>
-                                </div>
-                                <div class="chart-label">23 Sat</div>
-                            </div>
-                        </div>
+            <div class="form-group" ng-show="newTransaction.transactionType === 'credit'">
+                <label>Deposit Type</label>
+                <select ng-model="newTransaction.deposite_type" ng-disabled="loading">
+                    <option value="salary">Salary</option>
+                    <option value="bonus">Bonus</option>
+                    <option value="investment">Investment</option>
+                    <option value="freelance">Freelance</option>
+                    <option value="gift">Gift</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
 
-                        <div class="chart-legend">
-                            <div class="legend-item">
-                                <div class="legend-color" style="background: #2dd4bf;"></div>
-                                <span>This week</span>
-                            </div>
-                            <div class="legend-item">
-                                <div class="legend-color" style="background: #14b8a6;"></div>
-                                <span>Last week</span>
-                            </div>
-                        </div>
-                    </div>
+            <div class="form-group" ng-show="newTransaction.transactionType === 'debit'">
+                <label>Expense Type</label>
+                <select ng-model="newTransaction.expense_type" ng-disabled="loading">
+                    <option value="food">Food</option>
+                    <option value="transport">Transport</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="bills">Bills</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="health">Health</option>
+                    <option value="education">Education</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>Description *</label>
+            <textarea ng-model="newTransaction.description" 
+                      placeholder="e.g., Monthly salary, Grocery shopping, etc."
+                      rows="2"
+                      ng-disabled="loading"></textarea>
+        </div>
+        
+        <div class="form-actions">
+            <button class="btn btn-secondary" 
+                    ng-click="toggleAddForm()" 
+                    ng-disabled="loading">
+                Cancel
+            </button>
+            <button class="btn btn-primary" 
+                    ng-click="addTransaction()" 
+                    ng-disabled="loading">
+                <span ng-if="!loading">Add Transaction</span>
+                <span ng-if="loading">
+                    <span class="loading-spinner"></span> Adding...
+                </span>
+            </button>
+        </div>
+    </div>
+    
+    <div class="transaction-tabs">
+        <div class="tab active">All</div>
+        <div class="tab">Deposits</div>
+        <div class="tab">Expenses</div>
+    </div>
+
+    <!-- Loading State -->
+    <div ng-if="loading && transactions.length === 0" style="text-align: center; padding: 40px;">
+        <i class="fas fa-spinner fa-spin" style="font-size: 32px; color: #2dd4bf;"></i>
+        <p style="margin-top: 10px; color: #a0aec0;">Loading transactions...</p>
+    </div>
+
+    <!-- No Transactions State -->
+    <div ng-if="!loading && transactions.length === 0" class="no-transactions">
+        <i class="fas fa-receipt" style="font-size: 48px; color: #e2e8f0; margin-bottom: 15px;"></i>
+        <p style="font-weight: 600; margin-bottom: 5px;">No transactions yet</p>
+        <p style="font-size: 14px;">Click "Add Transaction" to create your first transaction!</p>
+    </div>
+
+    <!-- Transactions Table -->
+    <table ng-if="transactions.length > 0">
+        <thead>
+            <tr>
+                <th>Transaction ID</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="transaction in transactions">
+                <td>{{transaction.transaction_id}}</td>
+                <td>{{transaction.description}}</td>
+                <td>
+                    <span class="type-indicator" 
+                          ng-class="transaction.type === 'Credit' ? 'type-credit' : 'type-debit'">
+                        {{transaction.type}}
+                    </span>
+                </td>
+                <td style="text-transform: capitalize;">
+                    {{transaction.type === 'Credit' ? transaction.deposite_type : transaction.expense_type}}
+                </td>
+                <td ng-class="transaction.type === 'Credit' ? 'amount-credit' : 'amount-debit'">
+                    {{transaction.type === 'Credit' ? '+' : '-'}}₹{{transaction.amount | number:2}}
+                </td>
+                <td>{{transaction.time}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>   
                 </div>
 
                 <!-- Bottom Section - Expenses Breakdown -->
