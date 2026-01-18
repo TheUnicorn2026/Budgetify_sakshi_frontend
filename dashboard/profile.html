@@ -203,3 +203,140 @@
 
 
 
+
+
+
+
+
+
+
+
+
+<!-- REPLACE YOUR "Expenses Breakdown" SECTION WITH THIS -->
+
+<div class="bottom-section">
+    <div class="card-header">
+        <span class="card-title">Expenses Breakdown</span>
+        <span style="color: #a0aec0; font-size: 13px;">
+            Total: ₹{{stats.expense | number:2}}
+        </span>
+    </div>
+
+    <!-- Loading State -->
+    <div ng-if="loading" style="text-align: center; padding: 40px;">
+        <i class="fas fa-spinner fa-spin" style="font-size: 32px; color: #2dd4bf;"></i>
+        <p style="margin-top: 10px; color: #a0aec0;">Loading expenses...</p>
+    </div>
+
+    <!-- No Expenses State -->
+    <div ng-if="!loading && expenseBreakdown.length === 0" style="text-align: center; padding: 40px;">
+        <i class="fas fa-smile" style="font-size: 48px; color: #10b981; margin-bottom: 15px;"></i>
+        <p style="font-weight: 600; color: #10b981;">No expenses yet!</p>
+        <p style="font-size: 14px; color: #a0aec0; margin-top: 5px;">Start tracking your spending</p>
+    </div>
+
+    <!-- Expense Cards Grid -->
+    <div class="expenses-grid" ng-if="!loading && expenseBreakdown.length > 0">
+        <div class="expense-card" ng-repeat="expense in expenseBreakdown">
+            <div class="expense-header">
+                <div class="expense-icon">
+                    <i class="fas {{getCategoryIcon(expense.category)}}" style="color: #a0aec0;"></i>
+                </div>
+                <div class="expense-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            <div class="expense-category" style="text-transform: capitalize;">
+                {{expense.category}}
+            </div>
+            <div class="expense-amount">₹{{expense.amount | number:2}}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px;">
+                <div class="expense-change" ng-class="expense.change.direction">
+                    <span>{{expense.percentage}}%</span>
+                    <i class="fas" ng-class="expense.change.direction === 'increase' ? 'fa-arrow-up' : 'fa-arrow-down'"></i>
+                </div>
+                <div style="font-size: 11px; color: #a0aec0;">
+                    {{expense.count}} transaction{{expense.count > 1 ? 's' : ''}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADD THIS CSS TO YOUR dashboard.css (if not already there) -->
+<style>
+.expenses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.expense-card {
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.expense-card:hover {
+    border-color: #2dd4bf;
+    box-shadow: 0 4px 12px rgba(45, 212, 191, 0.1);
+    transform: translateY(-2px);
+}
+
+.expense-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.expense-icon {
+    width: 40px;
+    height: 40px;
+    background: #f7fafc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.expense-arrow {
+    color: #2dd4bf;
+    font-size: 14px;
+}
+
+.expense-category {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.expense-amount {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 8px;
+}
+
+.expense-change {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+}
+
+.expense-change.increase {
+    color: #ef4444;
+}
+
+.expense-change.decrease {
+    color: #10b981;
+}
+</style>

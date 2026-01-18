@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="suggestionsApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgetify - AI Suggestions</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="stylesheet" href="suggestions.css">
+</head>
+<body ng-controller="SuggestionsController">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <i class="fas fa-lightbulb" style="color: #2dd4bf; font-size: 32px;"></i>
+                <h1>AI Financial Suggestions</h1>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+                <a href="#" ng-click="customer_logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h2>Hello {{userName}}! 👋</h2>
+            <p>Based on your spending patterns, here are personalized suggestions to improve your financial health.</p>
+        </div>
+
+        <!-- Financial Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="card-icon" style="background: #d1fae5;">
+                    <i class="fas fa-wallet" style="color: #10b981;"></i>
+                </div>
+                <div class="card-info">
+                    <div class="card-label">Current Balance</div>
+                    <div class="card-value">₹{{stats.total | number:2}}</div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon" style="background: #dbeafe;">
+                    <i class="fas fa-chart-line" style="color: #3b82f6;"></i>
+                </div>
+                <div class="card-info">
+                    <div class="card-label">Monthly Savings Rate</div>
+                    <div class="card-value">{{getSavingsRate()}}%</div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon" style="background: #fee2e2;">
+                    <i class="fas fa-fire" style="color: #ef4444;"></i>
+                </div>
+                <div class="card-info">
+                    <div class="card-label">Top Expense</div>
+                    <div class="card-value" style="font-size: 16px;">{{getTopExpenseCategory()}}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Suggestions Section -->
+        <div class="suggestions-section">
+            <h3><i class="fas fa-robot"></i> AI-Powered Suggestions</h3>
+            
+            <!-- Loading State -->
+            <div ng-if="loading" class="loading-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Analyzing your financial data...</p>
+            </div>
+
+            <!-- Suggestions List -->
+            <div ng-if="!loading" class="suggestions-list">
+                <div class="suggestion-card" ng-repeat="suggestion in suggestions" ng-class="suggestion.priority">
+                    <div class="suggestion-icon">
+                        <i class="fas {{suggestion.icon}}"></i>
+                    </div>
+                    <div class="suggestion-content">
+                        <h4>{{suggestion.title}}</h4>
+                        <p>{{suggestion.description}}</p>
+                        <div class="suggestion-meta">
+                            <span class="priority-badge" ng-class="suggestion.priority">
+                                {{suggestion.priority}}
+                            </span>
+                            <span class="impact">Potential savings: ₹{{suggestion.impact | number:0}}/month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spending Insights -->
+        <div class="insights-section">
+            <h3><i class="fas fa-chart-pie"></i> Spending Insights</h3>
+            
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <i class="fas fa-trending-up"></i>
+                        <h4>Spending Trend</h4>
+                    </div>
+                    <div class="insight-body">
+                        <p ng-if="stats.expense > stats.deposit" style="color: #ef4444;">
+                            ⚠️ You're spending more than you're earning. Consider reducing expenses.
+                        </p>
+                        <p ng-if="stats.expense <= stats.deposit && getSavingsRate() > 20" style="color: #10b981;">
+                            ✓ Great job! You're saving {{getSavingsRate()}}% of your income.
+                        </p>
+                        <p ng-if="stats.expense <= stats.deposit && getSavingsRate() <= 20 && getSavingsRate() > 0" style="color: #f59e0b;">
+                            You're saving {{getSavingsRate()}}% of your income. Try to reach 20% for better financial health.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <i class="fas fa-piggy-bank"></i>
+                        <h4>Savings Goal</h4>
+                    </div>
+                    <div class="insight-body">
+                        <p>Recommended monthly savings: <strong>₹{{getRecommendedSavings() | number:0}}</strong></p>
+                        <p>Current monthly savings: <strong>₹{{stats.total | number:0}}</strong></p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" ng-style="{'width': getGoalProgress() + '%'}"></div>
+                        </div>
+                        <small>{{getGoalProgress()}}% of recommended goal</small>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h4>Transaction Frequency</h4>
+                    </div>
+                    <div class="insight-body">
+                        <p>Total transactions: <strong>{{transactions.length}}</strong></p>
+                        <p>Credit transactions: <strong>{{getCreditCount()}}</strong></p>
+                        <p>Debit transactions: <strong>{{getDebitCount()}}</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="tips-section">
+            <h3><i class="fas fa-graduation-cap"></i> Quick Financial Tips</h3>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>50/30/20 Rule</h4>
+                    <p>Allocate 50% for needs, 30% for wants, and 20% for savings and debt repayment.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Emergency Fund</h4>
+                    <p>Build an emergency fund covering 3-6 months of expenses for financial security.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Track Everything</h4>
+                    <p>Record every transaction, no matter how small. Small expenses add up quickly.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Automate Savings</h4>
+                    <p>Set up automatic transfers to savings account on payday to save effortlessly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="suggestions.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgetify - About Us</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="stylesheet" href="about.css">
+</head>
+<body ng-app="aboutApp" ng-controller="AboutController">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <i class="fas fa-university" style="color: #2dd4bf; font-size: 32px;"></i>
+                <h1>Budgetify</h1>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="suggestions.html"><i class="fas fa-lightbulb"></i> Suggestions</a>
+                <a href="#" ng-click="customer_logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>About Budgetify</h1>
+            <p>Empowering your financial journey with intelligent expense tracking and insights</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- Mission Section -->
+        <div class="section mission-section">
+            <div class="section-header">
+                <i class="fas fa-bullseye"></i>
+                <h2>Our Mission</h2>
+            </div>
+            <p class="mission-text">
+                At Budgetify, we believe financial wellness should be accessible to everyone. Our mission is to provide 
+                powerful, intuitive tools that help individuals take control of their finances, make informed decisions, 
+                and build a secure financial future.
+            </p>
+        </div>
+
+        <!-- Features Section -->
+        <div class="section features-section">
+            <h2>What We Offer</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Smart Tracking</h3>
+                    <p>Automatically categorize and track all your income and expenses in real-time.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Insights</h3>
+                    <p>Get personalized financial suggestions powered by intelligent algorithms.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Your financial data is encrypted and protected with bank-level security.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Cross-Platform</h3>
+                    <p>Access your finances anytime, anywhere on web and mobile devices.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Visual Analytics</h3>
+                    <p>Understand your spending patterns with beautiful, intuitive charts and graphs.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Alerts</h3>
+                    <p>Receive notifications about unusual spending, bill reminders, and savings opportunities.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="section team-section">
+            <h2>Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Development Team</h3>
+                    <p class="member-role">Full-Stack Development</p>
+                    <p>Building robust and scalable financial solutions</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Design Team</h3>
+                    <p class="member-role">UI/UX Design</p>
+                    <p>Creating beautiful and intuitive user experiences</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Support Team</h3>
+                    <p class="member-role">Customer Success</p>
+                    <p>Ensuring your financial journey is smooth and successful</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="section stats-section">
+            <h2>By The Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">₹100Cr+</div>
+                    <div class="stat-label">Money Managed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1M+</div>
+                    <div class="stat-label">Transactions Tracked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="section contact-section">
+            <h2>Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>support@Budgetify</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>+91 1800-123-4567</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Address</h3>
+                    <p>Mumbai, Maharashtra, India</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to take control of your finances?</h2>
+            <p>Join thousands of users who are already managing their money smarter</p>
+            <a href="dashboard.html" class="cta-button">
+                <i class="fas fa-arrow-right"></i> Go to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Budgetify. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        angular.module('aboutApp', [])
+            .controller('AboutController', function($scope) {
+                $scope.customer_logout = function() {
+                    localStorage.removeItem('access');
+                    localStorage.removeItem('refresh');
+                    localStorage.removeItem('customer');
+                    window.location.href = '../index.html';
+                };
+            });
+    </script>
+</body>
+</html>

@@ -24,9 +24,9 @@
                 </div>
                 <div class="header-actions">
                     <div class="nav-links">
-                        <a href="#insight">Insight</a>
-                        <a href="#suggestions">Suggestions</a>
-                        <a href="#about_us">About Us</a>    
+                        <a href="/dashboard/insights.html">Insight</a>
+                        <a href="/dashboard/suggestions.html">Suggestions</a>
+                        <a href="/dashboard/about.html">About Us</a>    
                         <!-- Profile Link (With Icon and Name) -->
                         <a href="profile/profile.html" class="profile-link">
                             <i class="fas fa-user-circle"></i> Profile
@@ -41,72 +41,124 @@
                 <!-- Top Section -->
                 <div class="top-section">
                     <!-- Total Balance -->
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Total Balance</span>
-                        </div>
-                        <div class="balance-amount">$240,399</div>
-                        <div class="balance-label">All Accounts</div>
+                    <!-- REPLACE YOUR EXISTING "Total Balance" CARD WITH THIS -->
+                <!-- REPLACE YOUR EXISTING "Total Balance" CARD WITH THIS -->
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Total Balance</span>
+                    </div>
+                    
+                    <!-- Dynamic Balance Amount -->
+                    <div class="balance-amount">${{formatCurrency(stats.total)}}</div>
+                    <div class="balance-label">All Accounts</div>
+                    
+                    <!-- Account Summary Card -->
+                    <div class="credit-card">
+                        <div class="card-type">Account Summary</div>
+                        <div class="card-name">{{userName}}'s Account</div>
                         
-                        <div class="credit-card">
-                            <div class="card-type">Account Type</div>
-                            <div class="card-name">Credit Card</div>
-                            <div class="card-number">**** **** **** 2998</div>
-                            <div class="card-bottom">
-                                <div class="card-balance">$25000</div>
-                                <div class="card-logo">
-                                    <div class="circle red"></div>
-                                    <div class="circle orange"></div>
-                                </div>
+                        <!-- Transaction Stats -->
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <div>
+                                <div style="font-size: 11px; opacity: 0.8;">Total Deposits</div>
+                                <div style="font-size: 16px; font-weight: 600;">₹{{formatCurrency(stats.deposit)}}</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 11px; opacity: 0.8;">Total Expenses</div>
+                                <div style="font-size: 16px; font-weight: 600;">₹{{formatCurrency(stats.expense)}}</div>
                             </div>
                         </div>
                         
-                        <div class="card-nav">
-                            <span style="color: #2dd4bf; cursor: pointer;">← Previous</span>
-                            <div style="display: flex; gap: 5px; margin: 0 auto;">
-                                <div class="dot active"></div>
-                                <div class="dot"></div>
-                                <div class="dot"></div>
+                        <div class="card-bottom">
+                            <div class="card-balance">₹{{formatCurrency(stats.total)}}</div>
+                            <div class="card-logo">
+                                <div class="circle red"></div>
+                                <div class="circle orange"></div>
                             </div>
-                            <span class="nav-arrow">Next →</span>
                         </div>
                     </div>
+                    
+                    <!-- Navigation Dots -->
+                    <div class="card-nav">
+                        <span style="color: #2dd4bf; cursor: pointer;">← Previous</span>
+                        <div style="display: flex; gap: 5px; margin: 0 auto;">
+                            <div class="dot active"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <span class="nav-arrow">Next →</span>
+                    </div>
+                </div>
 
                     <!-- Goals -->
+                    <!-- REPLACE YOUR EXISTING "Goals" CARD WITH THIS -->
+
+                         <!-- REPLACE YOUR EXISTING "Goals" CARD WITH THIS -->
+
+                   <!-- REPLACE YOUR "Goals" CARD WITH THIS -->
+
                     <div class="card">
                         <div class="card-header">
-                            <span class="card-title">Goals</span>
-                            <span style="color: #a0aec0; font-size: 13px;">May, 2023</span>
+                            <span class="card-title">Financial Health</span>
+                            <span style="color: #a0aec0; font-size: 13px;">Current Status</span>
                         </div>
-                        <div class="goal-amount">$20,000 <i class="fas fa-edit" style="font-size: 16px; color: #a0aec0; cursor: pointer;"></i></div>
                         
+                        <!-- Show Net Balance (after expenses) -->
+                        <div class="goal-amount">
+                            ₹{{stats.total | number:2}}
+                            <i class="fas fa-info-circle" style="font-size: 14px; color: #a0aec0; cursor: pointer;" 
+                            title="Net balance after expenses"></i>
+                        </div>
+                        
+                        <!-- Dynamic Progress Ring -->
                         <div class="progress-ring">
                             <svg width="120" height="120">
+                                <!-- Background circle -->
                                 <circle class="progress-ring-circle" cx="60" cy="60" r="45"></circle>
-                                <circle class="progress-ring-progress" cx="60" cy="60" r="45"></circle>
+                                <!-- Progress circle - changes based on expenses -->
+                                <circle class="progress-ring-progress" 
+                                        cx="60" cy="60" r="45"
+                                        ng-style="{'stroke-dashoffset': getStrokeDashoffset()}"
+                                        ng-class="{'expense-warning': getProgressPercentage() < 30, 'expense-danger': getProgressPercentage() < 10}"></circle>
                             </svg>
-                            <div class="progress-text">12K</div>
+                            <!-- Show percentage remaining -->
+                            <div class="progress-text">
+                                {{getProgressPercentage().toFixed(0)}}%
+                            </div>
                         </div>
                         
-                        <div class="goal-footer">Target vs Achievement</div>
+                        <div class="goal-footer">
+                            <span ng-if="getProgressPercentage() >= 70" style="color: #10b981;">
+                                <i class="fas fa-check-circle"></i> Healthy Balance
+                            </span>
+                            <span ng-if="getProgressPercentage() >= 30 && getProgressPercentage() < 70" style="color: #f59e0b;">
+                                <i class="fas fa-exclamation-triangle"></i> Moderate Spending
+                            </span>
+                            <span ng-if="getProgressPercentage() < 30" style="color: #ef4444;">
+                                <i class="fas fa-exclamation-circle"></i> High Expenses
+                            </span>
+                        </div>
                         
+                        <!-- Goal Info with Real Data -->
                         <div class="goal-info">
                             <div class="goal-metric">
                                 <div class="goal-metric-value">
-                                    <i class="fas fa-bullseye" style="color: #a0aec0;"></i>
-                                    $12,500
+                                    <i class="fas fa-arrow-down" style="color: #10b981;"></i>
+                                    ₹{{stats.deposit | number:2}}
                                 </div>
-                                <div class="goal-metric-label">Target Achieved</div>
+                                <div class="goal-metric-label">Total Income</div>
                             </div>
                             <div class="goal-metric">
                                 <div class="goal-metric-value">
-                                    <i class="fas fa-calendar" style="color: #a0aec0;"></i>
-                                    $20,000
+                                    <i class="fas fa-arrow-up" style="color: #ef4444;"></i>
+                                    ₹{{stats.expense | number:2}}
                                 </div>
-                                <div class="goal-metric-label">This month Target</div>
+                                <div class="goal-metric-label">Total Spent</div>
                             </div>
                         </div>
                     </div>
+
 
                     <!-- Upcoming Bill -->
                     <div class="card">
@@ -148,6 +200,70 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- This creates a nice financial summary bar -->
+
+                            <div class="financial-summary">
+                <div class="summary-card total">
+                    <div class="summary-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-label">Total Balance</div>
+                        <div class="summary-amount" ng-class="stats.total >= 0 ? 'positive' : 'negative'">
+                            ₹{{formatCurrency(stats.total)}}
+                        </div>
+                        <div class="summary-change" ng-if="stats.total >= 0" style="color: #10b981;">
+                            <i class="fas fa-arrow-up"></i> Healthy Balance
+                        </div>
+                        <div class="summary-change" ng-if="stats.total < 0" style="color: #ef4444;">
+                            <i class="fas fa-arrow-down"></i> Deficit
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-card deposits">
+                    <div class="summary-icon" style="background: #d1fae5;">
+                        <i class="fas fa-arrow-down" style="color: #10b981;"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-label">Total Deposits</div>
+                        <div class="summary-amount positive">₹{{formatCurrency(stats.deposit)}}</div>
+                        <div class="summary-change" style="color: #64748b;">
+                            Money In
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-card expenses">
+                    <div class="summary-icon" style="background: #fee2e2;">
+                        <i class="fas fa-arrow-up" style="color: #ef4444;"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-label">Total Expenses</div>
+                        <div class="summary-amount negative">₹{{formatCurrency(stats.expense)}}</div>
+                        <div class="summary-change" style="color: #64748b;">
+                            Money Out
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-card transactions">
+                    <div class="summary-icon" style="background: #dbeafe;">
+                        <i class="fas fa-exchange-alt" style="color: #2dd4bf;"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-label">Transactions</div>
+                        <div class="summary-amount" style="color: #2dd4bf;">{{transactions.length}}</div>
+                        <div class="summary-change" style="color: #64748b;">
+                            Total Count
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        
 
                 <!-- Middle Section -->
                 <div class="middle-section">
@@ -292,116 +408,55 @@
                 </div>
 
                 <!-- Bottom Section - Expenses Breakdown -->
-                <div class="bottom-section">
+                                <div class="bottom-section">
                     <div class="card-header">
                         <span class="card-title">Expenses Breakdown</span>
-                        <span style="color: #a0aec0; font-size: 13px;">*Compare to last month</span>
+                        <span style="color: #a0aec0; font-size: 13px;">
+                            Total: ₹{{stats.expense | number:2}}
+                        </span>
                     </div>
 
-                    <div class="expenses-grid">
-                        <div class="expense-card">
-                            <div class="expense-header">
-                                <div class="expense-icon">
-                                    <i class="fas fa-home" style="color: #a0aec0;"></i>
-                                </div>
-                                <div class="expense-arrow">
-                                    <i class="fas fa-arrow-right"></i>
-                                </div>
-                            </div>
-                            <div class="expense-category">Housing</div>
-                            <div class="expense-amount">$250.00</div>
-                            <div class="expense-change decrease">
-                                <span>15%</span>
-                                <i class="fas fa-arrow-down"></i>
-                            </div>
-                        </div>
+                    <!-- Loading State -->
+                    <div ng-if="loading" style="text-align: center; padding: 40px;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 32px; color: #2dd4bf;"></i>
+                        <p style="margin-top: 10px; color: #a0aec0;">Loading expenses...</p>
+                    </div>
 
-                        <div class="expense-card">
-                            <div class="expense-header">
-                                <div class="expense-icon">
-                                    <i class="fas fa-utensils" style="color: #a0aec0;"></i>
-                                </div>
-                                <div class="expense-arrow">
-                                    <i class="fas fa-arrow-right"></i>
-                                </div>
-                            </div>
-                            <div class="expense-category">Food</div>
-                            <div class="expense-amount">$350.00</div>
-                            <div class="expense-change decrease">
-                                <span>08%</span>
-                                <i class="fas fa-arrow-down"></i>
-                            </div>
-                        </div>
+                    <!-- No Expenses State -->
+                    <div ng-if="!loading && expenseBreakdown.length === 0" style="text-align: center; padding: 40px;">
+                        <i class="fas fa-smile" style="font-size: 48px; color: #10b981; margin-bottom: 15px;"></i>
+                        <p style="font-weight: 600; color: #10b981;">No expenses yet!</p>
+                        <p style="font-size: 14px; color: #a0aec0; margin-top: 5px;">Start tracking your spending</p>
+                    </div>
 
-                        <div class="expense-card">
+                    <!-- Expense Cards Grid -->
+                    <div class="expenses-grid" ng-if="!loading && expenseBreakdown.length > 0">
+                        <div class="expense-card" ng-repeat="expense in expenseBreakdown">
                             <div class="expense-header">
                                 <div class="expense-icon">
-                                    <i class="fas fa-car" style="color: #a0aec0;"></i>
+                                    <i class="fas {{getCategoryIcon(expense.category)}}" style="color: #a0aec0;"></i>
                                 </div>
                                 <div class="expense-arrow">
                                     <i class="fas fa-arrow-right"></i>
                                 </div>
                             </div>
-                            <div class="expense-category">Transportation</div>
-                            <div class="expense-amount">$50.00</div>
-                            <div class="expense-change decrease">
-                                <span>12%</span>
-                                <i class="fas fa-arrow-down"></i>
+                            <div class="expense-category" style="text-transform: capitalize;">
+                                {{expense.category}}
                             </div>
-                        </div>
-
-                        <div class="expense-card">
-                            <div class="expense-header">
-                                <div class="expense-icon">
-                                    <i class="fas fa-film" style="color: #a0aec0;"></i>
+                            <div class="expense-amount">₹{{expense.amount | number:2}}</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px;">
+                                <div class="expense-change" ng-class="expense.change.direction">
+                                    <span>{{expense.percentage}}%</span>
+                                    <i class="fas" ng-class="expense.change.direction === 'increase' ? 'fa-arrow-up' : 'fa-arrow-down'"></i>
                                 </div>
-                                <div class="expense-arrow">
-                                    <i class="fas fa-arrow-right"></i>
+                                <div style="font-size: 11px; color: #a0aec0;">
+                                    {{expense.count}} transaction{{expense.count > 1 ? 's' : ''}}
                                 </div>
-                            </div>
-                            <div class="expense-category">Entertainment</div>
-                            <div class="expense-amount">$80.00</div>
-                            <div class="expense-change decrease">
-                                <span>15%</span>
-                                <i class="fas fa-arrow-down"></i>
-                            </div>
-                        </div>
-
-                        <div class="expense-card">
-                            <div class="expense-header">
-                                <div class="expense-icon">
-                                    <i class="fas fa-shopping-cart" style="color: #a0aec0;"></i>
-                                </div>
-                                <div class="expense-arrow">
-                                    <i class="fas fa-arrow-right"></i>
-                                </div>
-                            </div>
-                            <div class="expense-category">Shopping</div>
-                            <div class="expense-amount">$420.00</div>
-                            <div class="expense-change increase">
-                                <span>25%</span>
-                                <i class="fas fa-arrow-up"></i>
-                            </div>
-                        </div>
-
-                        <div class="expense-card">
-                            <div class="expense-header">
-                                <div class="expense-icon">
-                                    <i class="fas fa-ellipsis-h" style="color: #a0aec0;"></i>
-                                </div>
-                                <div class="expense-arrow">
-                                    <i class="fas fa-arrow-right"></i>
-                                </div>
-                            </div>
-                            <div class="expense-category">Others</div>
-                            <div class="expense-amount">$650.00</div>
-                            <div class="expense-change increase">
-                                <span>23%</span>
-                                <i class="fas fa-arrow-up"></i>
                             </div>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
 <script src="dashboard.js">

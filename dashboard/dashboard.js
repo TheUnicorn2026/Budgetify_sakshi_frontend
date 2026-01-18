@@ -61,6 +61,99 @@ app.controller('MainController', function($scope, $http) {
         deposit: 0,
         expense: 0
     };
+    
+    // Format currency for display
+    $scope.formatCurrency = function(amount) {
+        return amount.toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    };
+    
+    // Calculate progress percentage for goal ring
+    $scope.getProgressPercentage = function() {
+        if ($scope.stats.deposit === 0) return 0;
+        // Show how much is left after expenses (as percentage of deposits)
+        const remaining = $scope.stats.total;
+        const percentage = (remaining / $scope.stats.deposit) * 100;
+        return Math.max(0, Math.min(100, percentage)); // Keep between 0-100
+    };
+    
+    // Calculate stroke offset for SVG ring (283 is circumference of circle)
+    $scope.getStrokeDashoffset = function() {
+        const percentage = $scope.getProgressPercentage();
+        return 283 - (283 * percentage / 100);
+    };
+    
+    // Expense breakdown by category
+    $scope.expenseBreakdown = [];
+    
+    // Calculate expense breakdown from transactions
+    $scope.calculateExpenseBreakdown = function() {
+        const breakdown = {};
+        
+        // Group expenses by type
+        $scope.transactions.forEach(function(txn) {
+            if (txn.debit_amt > 0) {
+                const category = txn.expense_type || 'other';
+                if (!breakdown[category]) {
+                    breakdown[category] = {
+                        category: category,
+                        amount: 0,
+                        count: 0
+                    };
+                }
+                breakdown[category].amount += parseFloat(txn.debit_amt);
+                breakdown[category].count += 1;
+            }
+        });
+        
+        // Convert to array and calculate percentages
+        $scope.expenseBreakdown = Object.values(breakdown).map(function(item) {
+            const percentage = $scope.stats.expense > 0 
+                ? ((item.amount / $scope.stats.expense) * 100).toFixed(1)
+                : 0;
+            
+            return {
+                category: item.category,
+                amount: item.amount,
+                count: item.count,
+                percentage: percentage,
+                change: getRandomChange() // You can calculate real change if you track previous month
+            };
+        });
+        
+        // Sort by amount descending
+        $scope.expenseBreakdown.sort(function(a, b) {
+            return b.amount - a.amount;
+        });
+        
+        console.log('Expense breakdown calculated:', $scope.expenseBreakdown);
+    };
+    
+    // Helper function to get icon for category
+    $scope.getCategoryIcon = function(category) {
+        const icons = {
+            'food': 'fa-utensils',
+            'transport': 'fa-car',
+            'shopping': 'fa-shopping-cart',
+            'bills': 'fa-file-invoice',
+            'entertainment': 'fa-film',
+            'health': 'fa-heartbeat',
+            'education': 'fa-graduation-cap',
+            'other': 'fa-ellipsis-h'
+        };
+        return icons[category] || 'fa-ellipsis-h';
+    };
+    
+    // Helper for random change (replace with real calculation if tracking history)
+    function getRandomChange() {
+        const change = (Math.random() * 30 - 15).toFixed(0);
+        return {
+            value: Math.abs(change),
+            direction: change > 0 ? 'increase' : 'decrease'
+        };
+    }
 
     $scope.transactions = [];
     $scope.newTransaction = {
@@ -87,10 +180,25 @@ app.controller('MainController', function($scope, $http) {
         
         $scope.loading = true;
         
+        const requestUrl = `${API_BASE_URL}/transactions/${$scope.customerId}/`;
+        console.log('Loading transactions for customer ID:', $scope.customerId);
+        console.log('Request URL:', requestUrl);
+        
         $http({
             method: 'GET',
-            url: `${API_BASE_URL}/transactions/${$scope.customerId}/`
+            url: requestUrl
         }).then(function(response) {
+            console.log('Raw response from backend:', response.data);
+            
+            // Check if response is an array
+            if (!Array.isArray(response.data)) {
+                console.error('Response is not an array:', response.data);
+                $scope.transactions = [];
+                $scope.loading = false;
+                showAlert('Invalid response format from server', 'error');
+                return;
+            }
+            
             $scope.transactions = response.data.map(function(txn) {
                 return {
                     id: txn.id,
@@ -107,12 +215,15 @@ app.controller('MainController', function($scope, $http) {
             });
             
             $scope.calculateStats();
+            $scope.calculateExpenseBreakdown();
             $scope.loading = false;
-            console.log('Transactions loaded:', $scope.transactions.length);
+            console.log('Transactions loaded successfully:', $scope.transactions.length);
         }).catch(function(error) {
             console.error('Error loading transactions:', error);
+            console.error('Error details:', error.data);
+            console.error('Error status:', error.status);
             $scope.loading = false;
-            showAlert('Failed to load transactions', 'error');
+            showAlert('Failed to load transactions. Check console for details.', 'error');
         });
     };
     
@@ -143,6 +254,13 @@ app.controller('MainController', function($scope, $http) {
         });
         
         $scope.stats.total = $scope.stats.deposit - $scope.stats.expense;
+        
+        console.log('Stats calculated:', {
+            deposit: $scope.stats.deposit,
+            expense: $scope.stats.expense,
+            total: $scope.stats.total,
+            transactionCount: $scope.transactions.length
+        });
     };
     
     // Toggle add transaction form

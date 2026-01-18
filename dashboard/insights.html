@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="insightsApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINEbank.IO - Financial Insights</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="stylesheet" href="insights.css">
+</head>
+<body ng-controller="InsightsController">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <i class="fas fa-chart-line" style="color: #2dd4bf; font-size: 32px;"></i>
+                <h1>Financial Insights</h1>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="suggestions.html"><i class="fas fa-lightbulb"></i> Suggestions</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+                <a href="#" ng-click="customer_logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h2>Hello {{userName}}! 📊</h2>
+            <p>Here's a detailed analysis of your financial activity and spending patterns.</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #d1fae5;">
+                    <i class="fas fa-wallet" style="color: #10b981;"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Net Balance</div>
+                    <div class="stat-value" ng-class="stats.total >= 0 ? 'positive' : 'negative'">
+                        ₹{{stats.total | number:2}}
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #dbeafe;">
+                    <i class="fas fa-arrow-down" style="color: #3b82f6;"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Total Income</div>
+                    <div class="stat-value positive">₹{{stats.deposit | number:2}}</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fee2e2;">
+                    <i class="fas fa-arrow-up" style="color: #ef4444;"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Total Expenses</div>
+                    <div class="stat-value negative">₹{{stats.expense | number:2}}</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fef3c7;">
+                    <i class="fas fa-percentage" style="color: #f59e0b;"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Savings Rate</div>
+                    <div class="stat-value">{{getSavingsRate()}}%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spending Analysis -->
+        <div class="section">
+            <h3><i class="fas fa-chart-pie"></i> Spending by Category</h3>
+            <div class="category-grid">
+                <div class="category-card" ng-repeat="cat in categoryBreakdown">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas {{cat.icon}}"></i>
+                        </div>
+                        <div class="category-name">{{cat.name}}</div>
+                    </div>
+                    <div class="category-amount">₹{{cat.amount | number:2}}</div>
+                    <div class="category-bar">
+                        <div class="category-bar-fill" ng-style="{'width': cat.percentage + '%'}"></div>
+                    </div>
+                    <div class="category-footer">
+                        <span>{{cat.percentage}}% of expenses</span>
+                        <span>{{cat.count}} transactions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction Patterns -->
+        <div class="section">
+            <h3><i class="fas fa-clock"></i> Transaction Patterns</h3>
+            <div class="patterns-grid">
+                <div class="pattern-card">
+                    <div class="pattern-icon">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <h4>Most Active Day</h4>
+                    <div class="pattern-value">{{getMostActiveDay()}}</div>
+                    <p>{{getMostActiveDayCount()}} transactions</p>
+                </div>
+
+                <div class="pattern-card">
+                    <div class="pattern-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h4>Average Transaction</h4>
+                    <div class="pattern-value">₹{{getAverageTransaction() | number:2}}</div>
+                    <p>Across all transactions</p>
+                </div>
+
+                <div class="pattern-card">
+                    <div class="pattern-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h4>Largest Expense</h4>
+                    <div class="pattern-value">₹{{getLargestExpense() | number:2}}</div>
+                    <p>Single transaction</p>
+                </div>
+
+                <div class="pattern-card">
+                    <div class="pattern-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h4>Best Savings Day</h4>
+                    <div class="pattern-value">₹{{getBestSavingsDay() | number:2}}</div>
+                    <p>Highest income day</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Comparison -->
+        <div class="section">
+            <h3><i class="fas fa-chart-bar"></i> Income vs Expenses</h3>
+            <div class="comparison-card">
+                <div class="comparison-row">
+                    <div class="comparison-label">
+                        <i class="fas fa-arrow-down" style="color: #10b981;"></i>
+                        Income
+                    </div>
+                    <div class="comparison-bar-container">
+                        <div class="comparison-bar income" ng-style="{'width': getIncomePercentage() + '%'}">
+                            ₹{{stats.deposit | number:0}}
+                        </div>
+                    </div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-label">
+                        <i class="fas fa-arrow-up" style="color: #ef4444;"></i>
+                        Expenses
+                    </div>
+                    <div class="comparison-bar-container">
+                        <div class="comparison-bar expense" ng-style="{'width': getExpensePercentage() + '%'}">
+                            ₹{{stats.expense | number:0}}
+                        </div>
+                    </div>
+                </div>
+                <div class="comparison-summary">
+                    <div ng-if="stats.total >= 0" style="color: #10b981;">
+                        <i class="fas fa-check-circle"></i>
+                        You're saving ₹{{stats.total | number:2}} this period
+                    </div>
+                    <div ng-if="stats.total < 0" style="color: #ef4444;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        You're spending ₹{{Math.abs(stats.total) | number:2}} more than earning
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Transactions -->
+        <div class="section">
+            <h3><i class="fas fa-list"></i> Top Transactions</h3>
+            <div class="top-transactions">
+                <div class="transaction-list">
+                    <h4>Largest Income</h4>
+                    <div class="transaction-item" ng-repeat="txn in getTopIncome() | limitTo:5">
+                        <div class="txn-icon" style="background: #d1fae5;">
+                            <i class="fas fa-arrow-down" style="color: #10b981;"></i>
+                        </div>
+                        <div class="txn-info">
+                            <div class="txn-desc">{{txn.description}}</div>
+                            <div class="txn-date">{{txn.time}}</div>
+                        </div>
+                        <div class="txn-amount positive">+₹{{txn.credit_amt | number:2}}</div>
+                    </div>
+                </div>
+
+                <div class="transaction-list">
+                    <h4>Largest Expenses</h4>
+                    <div class="transaction-item" ng-repeat="txn in getTopExpenses() | limitTo:5">
+                        <div class="txn-icon" style="background: #fee2e2;">
+                            <i class="fas fa-arrow-up" style="color: #ef4444;"></i>
+                        </div>
+                        <div class="txn-info">
+                            <div class="txn-desc">{{txn.description}}</div>
+                            <div class="txn-date">{{txn.time}}</div>
+                        </div>
+                        <div class="txn-amount negative">-₹{{txn.debit_amt | number:2}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Health Score -->
+        <div class="section">
+            <h3><i class="fas fa-heartbeat"></i> Financial Health Score</h3>
+            <div class="health-score-card">
+                <div class="score-circle">
+                    <svg width="200" height="200">
+                        <circle cx="100" cy="100" r="90" fill="none" stroke="#e2e8f0" stroke-width="12"></circle>
+                        <circle cx="100" cy="100" r="90" fill="none" stroke="#2dd4bf" stroke-width="12"
+                                stroke-dasharray="565" ng-style="{'stroke-dashoffset': 565 - (565 * getHealthScore() / 100)}"
+                                transform="rotate(-90 100 100)"></circle>
+                    </svg>
+                    <div class="score-text">
+                        <div class="score-value">{{getHealthScore()}}</div>
+                        <div class="score-label">Score</div>
+                    </div>
+                </div>
+                <div class="score-details">
+                    <h4>Health Factors:</h4>
+                    <div class="score-factor" ng-class="getSavingsRate() >= 20 ? 'good' : 'needs-work'">
+                        <i class="fas" ng-class="getSavingsRate() >= 20 ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                        <span>Savings Rate: {{getSavingsRate()}}%</span>
+                    </div>
+                    <div class="score-factor" ng-class="stats.total >= 0 ? 'good' : 'needs-work'">
+                        <i class="fas" ng-class="stats.total >= 0 ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                        <span>Positive Balance</span>
+                    </div>
+                    <div class="score-factor" ng-class="transactions.length >= 10 ? 'good' : 'needs-work'">
+                        <i class="fas" ng-class="transactions.length >= 10 ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                        <span>Transaction Tracking</span>
+                    </div>
+                    <div class="score-factor" ng-class="getExpensePercentage() <= 80 ? 'good' : 'needs-work'">
+                        <i class="fas" ng-class="getExpensePercentage() <= 80 ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                        <span>Expense Control</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="insights.js"></script>
+</body>
+</html>
